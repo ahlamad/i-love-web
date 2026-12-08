@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: contrast-color()</title>
+</head>
+<body>
+  <ul class="vakjes">
+    <li style="--bg: #ffe066">Geel</li>
+    <li style="--bg: #ff6b9d">Roze</li>
+    <li style="--bg: #3a0ca3">Paars</li>
+    <li style="--bg: #4cc9f0">Blauw</li>
+    <li style="--bg: #1b1b1b">Zwart</li>
+    <li style="--bg: crimson">Crimson</li>
+    <li style="--bg: magenta">Magenta</li>
+    <li style="--bg: #37BC9B">Mint</li>
+    <li style="--bg: #FFCE54">Sunflower</li>
+    <li style="--bg: lime">Lime</li>
+    <li style="--bg: red">Red</li>
+  </ul>
+</body>
+</html>
+
+<style>
+    body {
+      font-family: system-ui, sans-serif;
+      padding: 2rem;
+    }
+
+    .vakjes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .vakjes li {
+      background: var(--bg);
+      color: contrast-color(var(--bg)); /* browser kiest zwart of wit */
+      padding: 1.5rem;
+      border-radius: .5rem;
+      min-width: 6rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    @supports not (color: contrast-color(red)) {
+      .vakjes li { color: black; }
+    }
+</style>
