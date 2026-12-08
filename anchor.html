@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Anchor positioning</title>
+</head>
+
+<body>
+  <button class="knop" popovertarget="tip">Klik mij</button>
+  <div id="tip" class="tooltip" popover>Ik hang aan de knop 📌</div>
+</body>
+</html>
+
+<style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+    }
+
+    .knop {
+      anchor-name: --mijn-knop;
+      padding: .75rem 1.25rem;
+      cursor: pointer;
+    }
+
+    .tooltip {
+      position-anchor: --mijn-knop;
+      position-area: top;
+      position-try-fallbacks: flip-block; /* geen ruimte? dan eronder */
+
+      margin: .5rem;
+      padding: .5rem .75rem;
+      border: 0;
+      border-radius: .5rem;
+      background: green;
+      color: white;
+    }
+</style>
